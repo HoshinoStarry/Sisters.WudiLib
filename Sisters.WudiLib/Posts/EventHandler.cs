@@ -9,4 +9,5 @@
     public delegate void AnonymousMessageEventHanlder(HttpApiClient api, AnonymousMessage message);
 
     public delegate void GroupNoticeEventHandler(HttpApiClient api, GroupMessage notice);
+    public delegate void GroupNotifyEventHandler(HttpApiClient api, GroupNotifyNotice notice);
 }

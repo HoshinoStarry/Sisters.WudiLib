@@ -10,6 +10,7 @@ namespace Sisters.WudiLib.Posts
         internal const string GroupIncrease = "group_increase";
         internal const string GroupBan = "group_ban";
         internal const string FriendAdd = "friend_add";
+        internal const string Notify = "notify";
 
         internal new const string TypeField = "notice_type";
 
@@ -30,7 +31,19 @@ namespace Sisters.WudiLib.Posts
 
         public override Endpoint Endpoint => new GroupEndpoint(GroupId);
     }
+    
+    public sealed class GroupNotifyNotice : GroupNotice
+    {
+        [JsonProperty("sub_type")]
+        public string Type { get; private set; }
 
+        [JsonProperty("user_id")]
+        public long UserId { get; private set; }
+        
+        [JsonProperty("target_id")]
+        public long TargetId { get; private set; }
+    }
+    
     /// <summary>
     /// 群组禁言事件。
     /// </summary>

@@ -491,6 +491,11 @@ namespace Sisters.WudiLib.Posts
                     _logger.LogInformation("Received group ban notice from user {0} in group {1} by {2}", groupBanNotice.UserId, groupBanNotice.GroupId, groupBanNotice.OperatorId);
                     GroupBanEvent?.Invoke(ApiClient, contentObject.ToObject<GroupBanNotice>());
                     break;
+                case Notice.Notify:
+                    var notifyNotice = contentObject.ToObject<GroupNotifyNotice>();
+                    _logger.LogInformation("Received group notify notice from user {0} in group {1}: {2}", notifyNotice.UserId, notifyNotice.GroupId, notifyNotice.Type);
+                    GroupNotifyEvent?.Invoke(ApiClient, notifyNotice);
+                    break;
                 default:
                     // TODO: Logging
                     _logger.LogWarning("Received unknown notice: {0}", contentObject);
@@ -593,6 +598,8 @@ namespace Sisters.WudiLib.Posts
         /// 群禁言事件。包括禁言和解除禁言。
         /// </summary>
         public event Action<HttpApiClient, GroupBanNotice> GroupBanEvent;
+        
+        public event Action<HttpApiClient, GroupNotifyNotice> GroupNotifyEvent;
 
         #endregion
 
