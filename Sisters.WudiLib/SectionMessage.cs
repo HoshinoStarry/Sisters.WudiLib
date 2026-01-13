@@ -13,7 +13,7 @@ namespace Sisters.WudiLib
         private protected SectionMessage() => SectionsBase = new List<Section>().AsReadOnly();
 
         private protected SectionMessage(IEnumerable<Section>? sections)
-            => this.SectionsBase = new List<Section>(sections ?? Enumerable.Empty<Section>()).AsReadOnly();
+            => SectionsBase = new List<Section>(sections ?? Enumerable.Empty<Section>()).AsReadOnly();
 
         /// <exception cref="ArgumentNullException"></exception>
         private protected SectionMessage(params Section[] sections) : this(sections as IEnumerable<Section>)

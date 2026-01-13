@@ -117,7 +117,7 @@ namespace Sisters.WudiLib.Posts
             }
         }
 
-        protected internal override object Serializing => this.Forward().Serializing;
+        protected internal override object Serializing => Forward().Serializing;
 
         /// <summary>
         /// 获取不经处理的原始消息内容。

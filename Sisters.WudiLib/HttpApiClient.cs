@@ -135,7 +135,7 @@ namespace Sisters.WudiLib
                     {
                         try
                         {
-                            await this.CleanImageData().ConfigureAwait(false);
+                            await CleanImageData().ConfigureAwait(false);
                         }
 #pragma warning disable RCS1075 // Avoid empty catch clause that catches System.Exception.
                         catch (Exception)
@@ -277,7 +277,7 @@ namespace Sisters.WudiLib
         /// <param name="endpoint">要发送到的终结点。</param>
         /// <param name="message">要发送的消息。</param>
         /// <returns>包含消息 ID 的响应数据。</returns>
-        public async Task<SendMessageResponseData> SendMessageAsync(Posts.Endpoint endpoint, Message message)
+        public async Task<SendMessageResponseData> SendMessageAsync(Endpoint endpoint, Message message)
         {
             var data = JObject.FromObject(endpoint);
             data["message"] = JToken.FromObject(message.Serializing);
@@ -306,7 +306,7 @@ namespace Sisters.WudiLib
         /// <param name="endpoint">要发送到的终结点。</param>
         /// <param name="message">要发送的消息（文本）。</param>
         /// <returns>包含消息 ID 的响应数据。</returns>
-        public async Task<SendMessageResponseData> SendMessageAsync(Posts.Endpoint endpoint, string message)
+        public async Task<SendMessageResponseData> SendMessageAsync(Endpoint endpoint, string message)
         {
             var data = JObject.FromObject(endpoint);
             data["message"] = JToken.FromObject(message);

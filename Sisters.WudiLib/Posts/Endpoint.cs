@@ -21,7 +21,7 @@ namespace Sisters.WudiLib.Posts
             get
             {
                 const string suffix = nameof(Endpoint);
-                string type = this.GetType().Name;
+                string type = GetType().Name;
                 if (type.EndsWith(suffix, StringComparison.Ordinal))
                     type = type.Substring(0, type.Length - suffix.Length);
                 return type.ToLowerInvariant();
@@ -50,7 +50,7 @@ namespace Sisters.WudiLib.Posts
         /// 
         public abstract override bool Equals(object obj);
         /// 
-        public bool Equals(Endpoint other) => this.Equals(other as object);
+        public bool Equals(Endpoint other) => Equals(other as object);
 
         /// 
         public abstract override int GetHashCode();
@@ -71,7 +71,7 @@ namespace Sisters.WudiLib.Posts
     public sealed class PrivateEndpoint : Endpoint, IEquatable<PrivateEndpoint>
     {
         /// 
-        public PrivateEndpoint(long userId) => this.UserId = userId;
+        public PrivateEndpoint(long userId) => UserId = userId;
 
         /// <summary>
         /// 用户 QQ 号。
@@ -103,7 +103,7 @@ namespace Sisters.WudiLib.Posts
     public sealed class GroupEndpoint : Endpoint, IEquatable<GroupEndpoint>
     {
         /// 
-        public GroupEndpoint(long groupId) => this.GroupId = groupId;
+        public GroupEndpoint(long groupId) => GroupId = groupId;
 
         /// <summary>
         /// 群号。
@@ -135,7 +135,7 @@ namespace Sisters.WudiLib.Posts
     public sealed class DiscussEndpoint : Endpoint, IEquatable<DiscussEndpoint>
     {
         /// 
-        public DiscussEndpoint(long discussId) => this.DiscussId = discussId;
+        public DiscussEndpoint(long discussId) => DiscussId = discussId;
 
         /// <summary>
         /// 讨论组 ID。

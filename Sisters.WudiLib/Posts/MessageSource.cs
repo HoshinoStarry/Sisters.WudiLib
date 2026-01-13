@@ -42,22 +42,22 @@ namespace Sisters.WudiLib.Posts
         public override string ToString() => IsAnonymous ? Anonymous : UserId.ToString();
 
         /// 
-        public override bool Equals(object obj) => this.Equals(obj as MessageSource);
+        public override bool Equals(object obj) => Equals(obj as MessageSource);
 
         /// 
-        public bool Equals(MessageSource other) => other != null && this.IsAnonymous == other.IsAnonymous &&
-                                                   this.Anonymous == other.Anonymous &&
-                                                   this.AnonymousFlag == other.AnonymousFlag &&
-                                                   this.UserId == other.UserId;
+        public bool Equals(MessageSource other) => other != null && IsAnonymous == other.IsAnonymous &&
+                                                   Anonymous == other.Anonymous &&
+                                                   AnonymousFlag == other.AnonymousFlag &&
+                                                   UserId == other.UserId;
 
         /// 
         public override int GetHashCode()
         {
             var hashCode = -26995021;
-            hashCode = hashCode * -1521134295 + this.IsAnonymous.GetHashCode();
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(this.Anonymous);
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(this.AnonymousFlag);
-            hashCode = hashCode * -1521134295 + this.UserId.GetHashCode();
+            hashCode = hashCode * -1521134295 + IsAnonymous.GetHashCode();
+            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Anonymous);
+            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(AnonymousFlag);
+            hashCode = hashCode * -1521134295 + UserId.GetHashCode();
             return hashCode;
         }
 

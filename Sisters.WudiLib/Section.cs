@@ -122,10 +122,10 @@ namespace Sisters.WudiLib
                 throw new ArgumentNullException(nameof(data));
             }
 
-            this.Type = type ?? throw new ArgumentNullException(nameof(type));
+            Type = type ?? throw new ArgumentNullException(nameof(type));
             var dataDictionary = new Dictionary<string, string>();
             Array.ForEach(data, pa => dataDictionary.Add(pa.key, pa.value));
-            this.Data = new ReadOnlyDictionary<string, string>(dataDictionary);
+            Data = new ReadOnlyDictionary<string, string>(dataDictionary);
 
             CheckArguments(nameof(type), nameof(data));
         }
@@ -148,7 +148,7 @@ namespace Sisters.WudiLib
         }
 
         /// 
-        public override bool Equals(object obj) => this.Equals(obj as Section);
+        public override bool Equals(object obj) => Equals(obj as Section);
 
         /// <summary>
         /// 确定给定消息段是否等于当前消息段。
@@ -157,9 +157,9 @@ namespace Sisters.WudiLib
         {
             if (other is null)
                 return false;
-            if (this.Type != other.Type)
+            if (Type != other.Type)
                 return false;
-            if (this.Data.Count != other.Data.Count)
+            if (Data.Count != other.Data.Count)
                 return false;
             foreach (var param in Data.OrderBy(p => p.Key))
             {
@@ -176,7 +176,7 @@ namespace Sisters.WudiLib
         public override int GetHashCode()
         {
             var hashCode = -628614918;
-            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(this.Type);
+            hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(Type);
             foreach (var param in Data.OrderBy(p => p.Key))
             {
                 hashCode = hashCode * -1521134295 +
